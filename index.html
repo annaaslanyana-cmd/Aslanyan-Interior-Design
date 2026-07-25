@@ -1,2 +1,1661 @@
 # Aslanyan-Interior-Design
 Aslanyan Interior Design — Signature interiors beyond the ordinary. Hundreds of projects, each shaped by bold ideas, thoughtful details, and a unique identity.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Aslanyan Interior Design</title>
+
+  <meta
+    name="description"
+    content="Aslanyan Interior Design — signature interiors, bold concepts, refined aesthetics and distinctive spaces."
+  />
+
+  <style>
+    :root {
+      --bg: #f5f2ec;
+      --bg-soft: #ebe6de;
+      --text: #171717;
+      --muted: #6f6b64;
+      --dark: #181818;
+      --line: rgba(23, 23, 23, 0.14);
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1320px, calc(100% - 80px));
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    /* HEADER */
+
+    .site-header {
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      left: 0;
+      width: 100%;
+      transition: 0.3s ease;
+    }
+
+    .site-header.scrolled {
+      background: rgba(245, 242, 236, 0.93);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+    }
+
+    .header-inner {
+      min-height: 94px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 1002;
+    }
+
+    .logo-img {
+      width: 62px;
+      height: 62px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+
+    .logo-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: white;
+    }
+
+    .site-header.scrolled .logo-name {
+      color: var(--text);
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .desktop-nav a {
+      color: white;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      position: relative;
+    }
+
+    .site-header.scrolled .desktop-nav a {
+      color: var(--text);
+    }
+
+    .desktop-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -7px;
+      width: 0;
+      height: 1px;
+      background: currentColor;
+      transition: 0.3s ease;
+    }
+
+    .desktop-nav a:hover::after {
+      width: 100%;
+    }
+
+    .menu-btn {
+      display: none;
+      width: 48px;
+      height: 48px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      z-index: 1003;
+      position: relative;
+    }
+
+    .menu-btn span {
+      position: absolute;
+      width: 25px;
+      height: 1.5px;
+      background: white;
+      left: 11px;
+      transition: 0.3s ease;
+    }
+
+    .menu-btn span:first-child {
+      top: 19px;
+    }
+
+    .menu-btn span:last-child {
+      top: 28px;
+    }
+
+    .site-header.scrolled .menu-btn span {
+      background: var(--text);
+    }
+
+    .menu-btn.active span {
+      background: var(--text);
+    }
+
+    .menu-btn.active span:first-child {
+      top: 23px;
+      transform: rotate(45deg);
+    }
+
+    .menu-btn.active span:last-child {
+      top: 23px;
+      transform: rotate(-45deg);
+    }
+
+    .mobile-menu {
+      display: none;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: flex-end;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(0,0,0,0.62) 0%,
+          rgba(0,0,0,0.30) 48%,
+          rgba(0,0,0,0.10) 100%
+        ),
+        url("https://cdn.shopify.com/s/files/1/0705/6290/6282/files/491996906_1279984687046227_2246402450824501855_n.jpg?v=1784995240");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-inner {
+      padding-top: 160px;
+      padding-bottom: 90px;
+      color: white;
+    }
+
+    .hero-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(64px, 8.4vw, 132px);
+      font-weight: 400;
+      line-height: 0.89;
+      letter-spacing: -0.045em;
+      max-width: 900px;
+    }
+
+    .hero-description {
+      max-width: 630px;
+      margin-top: 28px;
+      font-size: 18px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.92);
+    }
+
+    .hero-actions {
+      margin-top: 35px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      min-height: 50px;
+      padding: 0 25px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: 0.3s ease;
+    }
+
+    .btn-light {
+      border: 1px solid white;
+      color: white;
+    }
+
+    .btn-light:hover {
+      background: white;
+      color: var(--text);
+    }
+
+    .hero-social {
+      color: rgba(255,255,255,0.82);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+
+    /* INTRO */
+
+    .intro {
+      padding: 130px 0;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 0.45fr 1.55fr;
+      gap: 70px;
+      align-items: start;
+    }
+
+    .intro h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(42px, 5.5vw, 82px);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+    }
+
+    .intro h2 span {
+      color: #9a958d;
+    }
+
+    .intro-copy {
+      max-width: 700px;
+      margin-top: 35px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    /* STATS */
+
+    .stats {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .stat {
+      min-height: 190px;
+      padding: 40px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      border-right: 1px solid var(--line);
+    }
+
+    .stat:last-child {
+      border-right: 0;
+    }
+
+    .stat strong {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 52px;
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .stat span {
+      margin-top: 12px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    /* PROJECTS */
+
+    .projects {
+      padding: 140px 0;
+    }
+
+    .projects-top {
+      display: grid;
+      grid-template-columns: 1fr 0.7fr;
+      gap: 60px;
+      align-items: end;
+      margin-bottom: 60px;
+    }
+
+    .projects h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(50px, 6.7vw, 100px);
+      font-weight: 400;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+    }
+
+    .projects-top p {
+      max-width: 460px;
+      justify-self: end;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 22px;
+    }
+
+    .project {
+      overflow: hidden;
+      position: relative;
+      min-height: 600px;
+      background: #d5d0c8;
+    }
+
+    .project.large {
+      grid-column: span 7;
+    }
+
+    .project.small {
+      grid-column: span 5;
+    }
+
+    .project.full {
+      grid-column: span 12;
+      min-height: 720px;
+    }
+
+    .project img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(.2,.6,.2,1);
+    }
+
+    .project::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.65),
+        rgba(0,0,0,0) 55%
+      );
+      opacity: 0;
+      transition: 0.4s ease;
+    }
+
+    .project-info {
+      position: absolute;
+      left: 28px;
+      bottom: 26px;
+      z-index: 2;
+      color: white;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: 0.4s ease;
+    }
+
+    .project-info h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 30px;
+      font-weight: 400;
+    }
+
+    .project-info p {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    .project:hover img {
+      transform: scale(1.045);
+    }
+
+    .project:hover::after {
+      opacity: 1;
+    }
+
+    .project:hover .project-info {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* PHILOSOPHY */
+
+    .philosophy {
+      background: var(--dark);
+      color: white;
+      padding: 145px 0;
+    }
+
+    .philosophy-inner {
+      max-width: 1130px;
+    }
+
+    .philosophy h2 {
+      margin-top: 34px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(46px, 6.1vw, 90px);
+      font-weight: 400;
+      line-height: 1.03;
+      letter-spacing: -0.035em;
+    }
+
+    .philosophy h2 span {
+      color: #77736d;
+    }
+
+    /* SERVICES */
+
+    .services {
+      padding: 140px 0;
+    }
+
+    .services-title {
+      margin-bottom: 55px;
+    }
+
+    .services-title h2 {
+      margin-top: 15px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(50px, 6vw, 88px);
+      font-weight: 400;
+    }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: 80px 0.8fr 1.2fr;
+      gap: 35px;
+      align-items: center;
+      padding: 38px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .service-row:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .service-no {
+      font-size: 11px;
+      color: #8b877f;
+    }
+
+    .service-row h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 31px;
+      font-weight: 400;
+    }
+
+    .service-row p {
+      max-width: 600px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    /* FEATURE IMAGE */
+
+    .feature {
+      width: 100%;
+      height: 82vh;
+      min-height: 600px;
+      overflow: hidden;
+    }
+
+    .feature img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      background: var(--bg-soft);
+      padding: 140px 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 80px;
+      align-items: end;
+    }
+
+    .contact h2 {
+      margin-top: 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(54px, 7.8vw, 112px);
+      font-weight: 400;
+      line-height: 0.94;
+      letter-spacing: -0.045em;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .contact-intro {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.75;
+      margin-bottom: 15px;
+    }
+
+    .contact-item {
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(0,0,0,0.16);
+    }
+
+    .contact-item span {
+      display: block;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #8b867d;
+      margin-bottom: 7px;
+    }
+
+    .contact-item a {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 23px;
+      transition: 0.2s ease;
+    }
+
+    .contact-item a:hover {
+      opacity: 0.55;
+    }
+
+    .social-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+
+    .social-button {
+      border: 1px solid var(--text);
+      padding: 13px 18px;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: 0.3s ease;
+    }
+
+    .social-button:hover {
+      background: var(--text);
+      color: white;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 45px 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 35px;
+    }
+
+    .footer-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+    }
+
+    footer p,
+    footer a {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: rgba(255,255,255,0.62);
+    }
+
+    /* REVEAL */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition:
+        opacity 0.85s ease,
+        transform 0.85s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* TABLET */
+
+    @media (max-width: 1024px) {
+
+      .container {
+        width: min(100% - 48px, 1320px);
+      }
+
+      .desktop-nav {
+        gap: 20px;
+      }
+
+      .desktop-nav a {
+        font-size: 10px;
+      }
+
+      .project {
+        min-height: 520px;
+      }
+
+      .project.full {
+        min-height: 620px;
+      }
+
+      .contact-grid {
+        gap: 45px;
+      }
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 760px) {
+
+      .container {
+        width: calc(100% - 36px);
+      }
+
+      .header-inner {
+        min-height: 76px;
+      }
+
+      .logo-img {
+        width: 48px;
+        height: 48px;
+      }
+
+      .logo-name {
+        font-size: 16px;
+        max-width: 180px;
+        line-height: 1.05;
+      }
+
+      .desktop-nav {
+        display: none;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .mobile-menu {
+        position: fixed;
+        z-index: 1001;
+        inset: 0;
+        background: var(--bg);
+        padding: 110px 28px 35px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: 0.3s ease;
+      }
+
+      .mobile-menu.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .mobile-menu nav {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .mobile-menu nav a {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 38px;
+        line-height: 1.1;
+      }
+
+      .mobile-menu-bottom {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .hero {
+        min-height: 100svh;
+        background-position: 55% center;
+      }
+
+      .hero-inner {
+        padding-top: 130px;
+        padding-bottom: 48px;
+      }
+
+      .hero-kicker {
+        font-size: 9px;
+        line-height: 1.6;
+        max-width: 280px;
+      }
+
+      .hero h1 {
+        font-size: clamp(57px, 18vw, 78px);
+        line-height: 0.9;
+      }
+
+      .hero-description {
+        font-size: 15px;
+        line-height: 1.6;
+        max-width: 340px;
+      }
+
+      .hero-actions {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .intro {
+        padding: 85px 0;
+      }
+
+      .intro-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .intro h2 {
+        font-size: 44px;
+      }
+
+      .intro-copy {
+        font-size: 15px;
+        margin-top: 24px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .stat {
+        min-height: 145px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .stat:last-child {
+        border-bottom: 0;
+      }
+
+      .stat strong {
+        font-size: 44px;
+      }
+
+      .projects {
+        padding: 90px 0;
+      }
+
+      .projects-top {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin-bottom: 38px;
+      }
+
+      .projects h2 {
+        font-size: 55px;
+      }
+
+      .projects-top p {
+        justify-self: start;
+        font-size: 14px;
+      }
+
+      .project-grid {
+        display: block;
+      }
+
+      .project {
+        width: 100%;
+        min-height: 0;
+        aspect-ratio: 4 / 5;
+        margin-bottom: 14px;
+      }
+
+      .project.full {
+        min-height: 0;
+        aspect-ratio: 4 / 5;
+      }
+
+      .project::after {
+        opacity: 1;
+        background: linear-gradient(
+          to top,
+          rgba(0,0,0,0.58),
+          transparent 50%
+        );
+      }
+
+      .project-info {
+        opacity: 1;
+        transform: none;
+        left: 20px;
+        bottom: 18px;
+      }
+
+      .project-info h3 {
+        font-size: 24px;
+      }
+
+      .philosophy {
+        padding: 90px 0;
+      }
+
+      .philosophy h2 {
+        font-size: 47px;
+      }
+
+      .services {
+        padding: 90px 0;
+      }
+
+      .services-title {
+        margin-bottom: 40px;
+      }
+
+      .services-title h2 {
+        font-size: 52px;
+      }
+
+      .service-row {
+        grid-template-columns: 38px 1fr;
+        gap: 12px;
+        padding: 28px 0;
+      }
+
+      .service-row p {
+        grid-column: 2;
+      }
+
+      .service-row h3 {
+        font-size: 27px;
+      }
+
+      .service-row p {
+        font-size: 14px;
+      }
+
+      .feature {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 4 / 5;
+      }
+
+      .contact {
+        padding: 90px 0;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 55px;
+      }
+
+      .contact h2 {
+        font-size: 58px;
+      }
+
+      .contact-item a {
+        font-size: 20px;
+        overflow-wrap: anywhere;
+      }
+
+      .social-buttons {
+        flex-direction: column;
+      }
+
+      .social-button {
+        text-align: center;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 380px) {
+
+      .logo-name {
+        font-size: 14px;
+        max-width: 140px;
+      }
+
+      .hero h1 {
+        font-size: 52px;
+      }
+
+      .intro h2,
+      .philosophy h2 {
+        font-size: 40px;
+      }
+
+      .projects h2,
+      .services-title h2 {
+        font-size: 46px;
+      }
+
+      .contact h2 {
+        font-size: 50px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+
+      <a href="#home" class="logo-wrap">
+
+        <img
+          class="logo-img"
+          src="https://cdn.shopify.com/s/files/1/0705/6290/6282/files/292616736_540091921035511_3034978509068701636_n.jpg?v=1784995113"
+          alt="Aslanyan Interior Design"
+        />
+
+        <span class="logo-name">
+          Aslanyan Interior Design
+        </span>
+
+      </a>
+
+      <nav class="desktop-nav">
+        <a href="#home">Home</a>
+        <a href="#studio">Studio</a>
+        <a href="#projects">Projects</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button
+        class="menu-btn"
+        id="menuBtn"
+        aria-label="Open menu"
+      >
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+  </header>
+
+
+  <!-- MOBILE MENU -->
+
+  <div class="mobile-menu" id="mobileMenu">
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#studio">Studio</a>
+      <a href="#projects">Projects</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="mobile-menu-bottom">
+      <a href="tel:+37496212193">096 212193</a>
+
+      <a href="mailto:aslanyandesign@gmail.com">
+        aslanyandesign@gmail.com
+      </a>
+
+      <a
+        href="https://www.instagram.com/aslanyan_interior_design?igsh=OTBobjd1empuNDl3"
+        target="_blank"
+        rel="noopener"
+      >
+        Instagram
+      </a>
+
+      <a
+        href="https://www.facebook.com/aslanyan.design"
+        target="_blank"
+        rel="noopener"
+      >
+        Facebook
+      </a>
+    </div>
+
+  </div>
+
+
+  <!-- HERO -->
+
+  <section class="hero" id="home">
+
+    <div class="container hero-inner">
+
+      <p class="hero-kicker">
+        Interior Design · Architecture · Signature Spaces
+      </p>
+
+      <h1>
+        Beyond<br />
+        Ordinary.
+      </h1>
+
+      <p class="hero-description">
+        Signature interiors shaped by out-of-the-box thinking,
+        refined aesthetics and a strong sense of identity.
+      </p>
+
+      <div class="hero-actions">
+
+        <a href="#projects" class="btn btn-light">
+          Explore Projects
+        </a>
+
+        <a
+          class="hero-social"
+          href="https://www.instagram.com/aslanyan_interior_design?igsh=OTBobjd1empuNDl3"
+          target="_blank"
+          rel="noopener"
+        >
+          Instagram ↗
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- STUDIO -->
+
+  <section class="intro" id="studio">
+
+    <div class="container intro-grid reveal">
+
+      <div>
+        <span class="section-label">
+          The Studio
+        </span>
+      </div>
+
+      <div>
+
+        <h2>
+          Hundreds of projects.
+          <span>
+            Each with its own identity.
+          </span>
+        </h2>
+
+        <p class="intro-copy">
+          Aslanyan Interior Design creates expressive, functional and
+          highly individual interiors. Our approach combines bold concepts,
+          thoughtful planning and refined details to transform each space
+          into something unmistakably unique.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- STATS -->
+
+  <section class="container stats reveal">
+
+    <div class="stat">
+      <strong>100+</strong>
+      <span>Completed Projects</span>
+    </div>
+
+    <div class="stat">
+      <strong>01</strong>
+      <span>Signature Vision</span>
+    </div>
+
+    <div class="stat">
+      <strong>∞</strong>
+      <span>Out-of-the-box Ideas</span>
+    </div>
+
+  </section>
+
+
+  <!-- PROJECTS -->
+
+  <section class="projects" id="projects">
+
+    <div class="container">
+
+      <div class="projects-top reveal">
+
+        <h2>
+          Selected<br />
+          Projects
+        </h2>
+
+        <p>
+          Every project is developed as a complete visual experience —
+          balancing functionality, materials, light, proportion and
+          personality.
+        </p>
+
+      </div>
+
+
+      <div class="project-grid">
+
+        <article class="project large reveal">
+
+          <img
+            loading="lazy"
+            src="https://cdn.shopify.com/s/files/1/0705/6290/6282/files/491996906_1279984687046227_2246402450824501855_n.jpg?v=1784995240"
+            alt="Aslanyan Interior Design project"
+          />
+
+          <div class="project-info">
+            <h3>Signature Residence</h3>
+            <p>Residential Interior</p>
+          </div>
+
+        </article>
+
+
+        <article class="project small reveal">
+
+          <img
+            loading="lazy"
+            src="https://cdn.shopify.com/s/files/1/0705/6290/6282/files/492562908_1279985407046155_923602141934827484_n.jpg?v=1784995249"
+            alt="Modern interior project"
+          />
+
+          <div class="project-info">
+            <h3>Modern Living</h3>
+            <p>Interior Concept</p>
+          </div>
+
+        </article>
+
+
+        <article class="project small reveal">
+
+          <img
+            loading="lazy"
+            src="https://cdn.shopify.com/s/files/1/0705/6290/6282/files/684918639_1591342659243760_1338558094708651826_n.jpg?v=1784995257"
+            alt="Luxury interior project"
+          />
+
+          <div class="project-info">
+            <h3>Quiet Luxury</h3>
+            <p>Residential Design</p>
+          </div>
+
+        </article>
+
+
+        <article class="project large reveal">
+
+          <img
+            loading="lazy"
+            src="https://cdn.shopify.com/s/files/1/0705/6290/6282/files/684950077_1591342749243751_7437133190368734369_n.jpg?v=1784995262"
+            alt="Contemporary interior"
+          />
+
+          <div class="project-info">
+            <h3>Contemporary Identity</h3>
+            <p>Interior Architecture</p>
+          </div>
+
+        </article>
+
+
+        <article class="project full reveal">
+
+          <img
+            loading="lazy"
+            src="https://cdn.shopify.com/s/files/1/0705/6290/6282/files/684642942_1591342595910433_7568392489823587932_n.jpg?v=1784995270"
+            alt="Aslanyan Interior Design signature project"
+          />
+
+          <div class="project-info">
+            <h3>Spaces With Character</h3>
+            <p>Signature Project</p>
+          </div>
+
+        </article>
+
+
+        <article class="project large reveal">
+
+          <img
+            loading="lazy"
+            src="https://cdn.shopify.com/s/files/1/0705/6290/6282/files/492539561_1279983163713046_4606777921104524125_n.jpg?v=1784995276"
+            alt="Aslanyan Design interior"
+          />
+
+          <div class="project-info">
+            <h3>Timeless Geometry</h3>
+            <p>Interior Design</p>
+          </div>
+
+        </article>
+
+
+        <article class="project small reveal">
+
+          <img
+            loading="lazy"
+            src="https://cdn.shopify.com/s/files/1/0705/6290/6282/files/492541308_1279984677046228_439497206187609558_n.jpg?v=1784995290"
+            alt="Interior details"
+          />
+
+          <div class="project-info">
+            <h3>Refined Details</h3>
+            <p>Residential Interior</p>
+          </div>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- PHILOSOPHY -->
+
+  <section class="philosophy">
+
+    <div class="container philosophy-inner reveal">
+
+      <span class="section-label">
+        Our Philosophy
+      </span>
+
+      <h2>
+        We don't simply design interiors.
+        <span>
+          We create spaces with character, emotion and identity.
+        </span>
+      </h2>
+
+    </div>
+
+  </section>
+
+
+  <!-- SERVICES -->
+
+  <section class="services" id="services">
+
+    <div class="container">
+
+      <div class="services-title reveal">
+
+        <span class="section-label">
+          What We Do
+        </span>
+
+        <h2>
+          Our Expertise
+        </h2>
+
+      </div>
+
+
+      <div class="service-row reveal">
+
+        <div class="service-no">
+          01
+        </div>
+
+        <h3>
+          Interior Design
+        </h3>
+
+        <p>
+          Complete interior concepts developed around architecture,
+          functionality, aesthetics and lifestyle.
+        </p>
+
+      </div>
+
+
+      <div class="service-row reveal">
+
+        <div class="service-no">
+          02
+        </div>
+
+        <h3>
+          Residential Design
+        </h3>
+
+        <p>
+          Personalized homes that reflect the character, needs and
+          visual preferences of the people who live in them.
+        </p>
+
+      </div>
+
+
+      <div class="service-row reveal">
+
+        <div class="service-no">
+          03
+        </div>
+
+        <h3>
+          Commercial Interiors
+        </h3>
+
+        <p>
+          Distinctive commercial environments where functionality
+          and brand identity work together.
+        </p>
+
+      </div>
+
+
+      <div class="service-row reveal">
+
+        <div class="service-no">
+          04
+        </div>
+
+        <h3>
+          Design Direction
+        </h3>
+
+        <p>
+          Material selection, lighting, furniture, color, styling
+          and final details developed as one coherent design language.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FEATURE IMAGE -->
+
+  <section class="feature">
+
+    <img
+      loading="lazy"
+      src="https://cdn.shopify.com/s/files/1/0705/6290/6282/files/684950077_1591342749243751_7437133190368734369_n.jpg?v=1784995262"
+      alt="Aslanyan Interior Design"
+    />
+
+  </section>
+
+
+  <!-- CONTACT -->
+
+  <section class="contact" id="contact">
+
+    <div class="container contact-grid">
+
+      <div class="reveal">
+
+        <span class="section-label">
+          Start A Project
+        </span>
+
+        <h2>
+          Let's create<br />
+          something<br />
+          remarkable.
+        </h2>
+
+      </div>
+
+
+      <div class="contact-details reveal">
+
+        <p class="contact-intro">
+          Have a new space, renovation or interior concept in mind?
+          Let's create a space that feels distinctly yours.
+        </p>
+
+
+        <div class="contact-item">
+
+          <span>
+            Phone
+          </span>
+
+          <a href="tel:+37496212193">
+            096 212193
+          </a>
+
+        </div>
+
+
+        <div class="contact-item">
+
+          <span>
+            Email
+          </span>
+
+          <a href="mailto:aslanyandesign@gmail.com">
+            aslanyandesign@gmail.com
+          </a>
+
+        </div>
+
+
+        <div class="social-buttons">
+
+          <a
+            href="https://www.instagram.com/aslanyan_interior_design?igsh=OTBobjd1empuNDl3"
+            target="_blank"
+            rel="noopener"
+            class="social-button"
+          >
+            Instagram ↗
+          </a>
+
+          <a
+            href="https://www.facebook.com/aslanyan.design"
+            target="_blank"
+            rel="noopener"
+            class="social-button"
+          >
+            Facebook ↗
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="container footer-grid">
+
+      <div class="footer-name">
+        Aslanyan Interior Design
+      </div>
+
+      <a href="mailto:aslanyandesign@gmail.com">
+        aslanyandesign@gmail.com
+      </a>
+
+      <p>
+        © 2026 Aslanyan Interior Design
+      </p>
+
+    </div>
+
+  </footer>
+
+
+  <script>
+
+    const header = document.getElementById("siteHeader");
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    function updateHeader() {
+
+      if (window.scrollY > 30) {
+        header.classList.add("scrolled");
+      } else {
+        header.classList.remove("scrolled");
+      }
+
+    }
+
+    updateHeader();
+
+    window.addEventListener("scroll", updateHeader);
+
+
+    menuBtn.addEventListener("click", function() {
+
+      menuBtn.classList.toggle("active");
+      mobileMenu.classList.toggle("active");
+      document.body.classList.toggle("menu-open");
+
+    });
+
+
+    const mobileLinks =
+      mobileMenu.querySelectorAll("a");
+
+    mobileLinks.forEach(function(link) {
+
+      link.addEventListener("click", function() {
+
+        menuBtn.classList.remove("active");
+        mobileMenu.classList.remove("active");
+        document.body.classList.remove("menu-open");
+
+      });
+
+    });
+
+
+    const revealItems =
+      document.querySelectorAll(".reveal");
+
+    const observer =
+      new IntersectionObserver(
+        function(entries) {
+
+          entries.forEach(function(entry) {
+
+            if (entry.isIntersecting) {
+
+              entry.target.classList.add("visible");
+
+              observer.unobserve(entry.target);
+
+            }
+
+          });
+
+        },
+        {
+          threshold: 0.08
+        }
+      );
+
+    revealItems.forEach(function(item) {
+      observer.observe(item);
+    });
+
+  </script>
+
+</body>
+</html>
